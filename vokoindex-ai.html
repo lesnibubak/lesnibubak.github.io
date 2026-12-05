@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>IM A BIG DUMMY</title>
+    <link rel="stylesheet" href="aistyle.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Header sekce s okem -->
+    <header class="main-header">
+        <div class="eye-container">
+            <img src="img/lebza.png" alt="lebza" class="header-img">
+            <svg id="eye" viewBox="0 0 100 100" width="23" height="23">
+                <defs>
+                    <radialGradient id="ball" cx="35%" cy="30%">
+                        <stop offset="0%" stop-color="#fff"/>
+                        <stop offset="75%" stop-color="#dce7ee"/>
+                        <stop offset="100%" stop-color="#71808c"/>
+                    </radialGradient>
+                    <radialGradient id="iris" cx="35%" cy="30%">
+                        <stop offset="0%" stop-color="#83e3d0"/>
+                        <stop offset="100%" stop-color="#087c72"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="url(#ball)"/>
+                <g id="gaze">
+                    <circle cx="50" cy="50" r="19" fill="url(#iris)"/>
+                    <circle cx="50" cy="50" r="8" fill="#101719"/>
+                    <circle cx="46" cy="45" r="3" fill="white" opacity=".8"/>
+                </g>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Navigační lišta -->
+    <nav class="menu-bar">
+        <a href="#">stuff</a>
+        <button type="button">lorem ipsum</button>
+        <div class="placeholder-text">
+            <span class="red">plac</span><span class="green">eho</span><span class="yellow">lder</span>
+        </div>
+    </nav>
+
+    <!-- Hlavní obsah -->
+    <main class="content">
+        <p>well I am trying to make something with just basic knowledge of html (learned it like 20 years ago) and "some" AI hints</p>
+        
+        <div class="randomblurb-container">
+            <h4>random blurbs:</h4>
+            <div id="randomblurb">&nbsp;</div>
+        </div>
+
+        <p class="divider">_______play my awesomesauce games_______</p>
+        <p>Using my immense genius I have vibecoded these creations</p>
+        
+        <ul class="game-list">
+            <li>
+                <h1>🐍 <a href="superhad.html" target="_blank" rel="noopener">SNEK smartphone version</a></h1>
+                <p>connect three letters in a row to make them disappear, beware of the #</p>
+            </li>
+            <li>
+                <h2>🇯🇵 🇧🇷 🇿🇦 <a href="en/austria.html" target="_blank" rel="noopener">english version of color-the-flag</a></h2>
+                <p>please note that "next flag" opens a random page and you might get the same flag several times in a row, I'll change that later</p>
+                <small>🇨🇿 <a href="eazy/austria.html" target="_blank" rel="noopener">ČESKÁ VERZE</a></small>
+            </li>
+        </ul>
+    </main>
+</div>
+
+<script>
+    // Script pro oko
+    const eye = document.querySelector("#eye");
+    const gaze = document.querySelector("#gaze");
+
+    document.addEventListener("mousemove", (event) => {
+        const rect = eye.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        let dx = event.clientX - centerX;
+        let dy = event.clientY - centerY;
+        const distance = Math.hypot(dx, dy) || 1;
+        const movement = Math.min(distance / 12, 10);
+
+        dx = (dx / distance) * movement;
+        dy = (dy / distance) * movement;
+
+        gaze.setAttribute("transform", `translate(${dx} ${dy})`);
+    });
+
+    // Script pro náhodné hlášky
+    (function(){
+        const messages = [
+            "to je způsob jak to nedělat",
+            "WEewelcome back to the 90s omg this is terrible",
+            "stupid linux won|t let me change kezboard with alt shift",
+            "I'm dull like a rock and can't get php server running on steamdeck duh",
+            "go to test69.html to see how ai wanted this designed",
+            "true professionals edit live version",
+            "noooo goddamn that ruined the collision detection again!",
+        ];
+        const el = document.getElementById('randomblurb');
+        if(!el) return;
+        const idx = Math.floor(Math.random() * messages.length);
+        el.textContent = messages[idx];
+    })();
+</script>
+
+</body>
+</html>

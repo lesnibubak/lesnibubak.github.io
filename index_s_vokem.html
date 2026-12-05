@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <title> IM A BIG DUMMY </title>
+    <link rel="stylesheet" href="2005.css">
+  </head>
+  <body>
+
+  <div class="hlavni" align="center">
+    
+<table>
+
+<tr class="menu" align="center" valign="bottom" height=120px>
+<td class="sloup" rowspan="3">&nbsp;</td>
+<td colspan="3" align="left">
+
+
+<!-- vytvoření relativního kontejneru k pozicování obrázků -->
+  <div style="position: relative; display: inline-block;"><img src="img/lebza.png" height=120px>
+
+
+<!-- width a height určují velikost oka na stránce; viewBox je vnitřní kreslicí plocha -->
+<!-- Oko je teď absolutní a můžeme ho posouvat v pixelech -->
+
+    <svg id="eye" viewBox="0 0 100 100" width="23" height="23" 
+         style="position: absolute; top: 55px; left: 43px;">
+  <defs>
+    <!-- cx/cy určují střed přechodu; stop-color jsou jeho barvy -->
+    <radialGradient id="ball" cx="35%" cy="30%">
+      <!-- offset určuje, kde se daná barva přechodu objeví -->
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="75%" stop-color="#dce7ee"/>
+      <stop offset="100%" stop-color="#71808c"/>
+    </radialGradient>
+
+    <!-- Barevný přechod duhovky -->
+    <radialGradient id="iris" cx="35%" cy="30%">
+      <stop offset="0%" stop-color="#83e3d0"/>
+      <stop offset="100%" stop-color="#087c72"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Bělmo: cx/cy = střed kruhu, r = poloměr, fill = barva nebo přechod -->
+  <circle cx="50" cy="50" r="46" fill="url(#ball)"/>
+
+  <!-- Tato skupina se při pohybu kurzoru posouvá; id ji propojuje se skriptem -->
+  <g id="gaze">
+    <!-- Duhovka -->
+    <circle cx="50" cy="50" r="19" fill="url(#iris)"/>
+    <!-- Zornice -->
+    <circle cx="50" cy="50" r="8" fill="#101719"/>
+    <!-- Odlesk: opacity nastavuje průhlednost -->
+    <circle cx="46" cy="45" r="3" fill="white" opacity=".8"/>
+  </g>
+</svg>
+</div>
+<script>
+  const eye = document.querySelector("#eye");   // Najde celé SVG oko
+  const gaze = document.querySelector("#gaze"); // Najde skupinu, která se bude hýbat
+
+  document.addEventListener("mousemove", (event) => {
+    const rect = eye.getBoundingClientRect(); // Poloha a rozměry oka na stránce
+    const centerX = rect.left + rect.width / 2;  // Vodorovný střed oka
+    const centerY = rect.top + rect.height / 2;  // Svislý střed oka
+
+    let dx = event.clientX - centerX; // Vodorovná vzdálenost kurzoru od oka
+    let dy = event.clientY - centerY; // Svislá vzdálenost kurzoru od oka
+    const distance = Math.hypot(dx, dy) || 1; // Vzdálenost; 1 zabrání dělení nulou
+    const movement = Math.min(distance / 12, 10); // Síla pohybu, maximálně 10 jednotek
+
+    dx = (dx / distance) * movement; // Vodorovný posun zorničky
+    dy = (dy / distance) * movement; // Svislý posun zorničky
+
+    // translate posune duhovku, zornici i odlesk společně
+    gaze.setAttribute("transform", `translate(${dx} ${dy})`);
+  });
+</script>
+
+
+</td>
+<td class="sloup" rowspan="3">&nbsp;</td>
+</tr>
+
+<tr class ="menu" align="center" valign="bottom" height=33px>
+<td width="33%"><a href=" ">stuff </a></td>
+<td width="33%"><button>lorem ipsum</button></td>
+<td width="33%"><sup><b><font color="red">plac</font></sup><sub><font color="green">eho</font></sub><sup><font color="yellow">lder</font></sup></b></td>
+</tr>
+
+<tr class="popis" valign="top">
+<td colspan="3">
+<p>well I am trying to make something with just basic knowledge of html (learned it like 20 years ago) and "some" AI hints</p>
+<div class="randomblurb">
+<h4>random blurbs:</h4>
+<div id="randomblurb" class="randomblurb">&nbsp;</div>
+</div>
+<p>&nbsp;</p>
+<center>_______play my awesomesauce games_______</center>
+<p>&nbsp;</p>
+<p>Using my immense genius I have vibecoded these creations</p>
+<ul>
+<li>
+<h1>🐍 <a href="superhad.html" target="_blank" rel="noopener">SNEK smartphone version</a></h1>
+<ul>
+<li>connect three letters in a row to make them disappear, beware of the #</li>
+</ul>
+</li>
+<li>
+<h2>🇯🇵 🇧🇷 🇿🇦<a href="en/austria.html" target="_blank" rel="noopener"> english version of color-the-flag</a></h2>
+<ul>
+<li>please note that "next flag" opens a random page and you might get the same flag several times in a row, I'll change that later</li>
+<li><small> 🇨🇿 <a href="eazy/austria.html" target="_blank" rel="noopener">ČESK&Aacute; VERZE</a></small></li>
+</ul>
+</li>
+</ul>
+</td>
+</tr>
+</table> </div>
+
+<!-- těsně před </body> vlož tento script -->
+<script>
+  (function(){
+    const messages = [
+      "to je způsob jak to nedělat",
+      "WEewelcome back to the 90s omg this is terrible",
+    "stupid linux won|t let me change kezboard with alt shift",
+    "I'm dull like a rock and can't get php server running on steamdeck duh",
+    "go to test69.html to see how ai wanted this designed",
+      "true professionals edit live version",
+      "noooo goddamn that ruined the collision detection again!",
+      
+            
+    ];
+    const el = document.getElementById('randomblurb');
+    if(!el) return;
+    const idx = Math.floor(Math.random() * messages.length);
+    el.textContent = messages[idx];
+  })();
+</script>
+ 
+  </body>
+</html>
